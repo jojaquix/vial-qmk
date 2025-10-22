@@ -2,7 +2,8 @@
 #include "process_keycode/process_tap_dance.h"
 
 enum {
-    TD_N_NTILDE,  // no necesita SAFE_RANGE
+    TD_N_NTILDE,    // no necesita SAFE_RANGE
+    TD_SCLN_COLON,  // índice que usarás en el keymap con TD(TD_SCLN_COLON)
 };
 
 
@@ -21,7 +22,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     /* First Row, both sides 7+7 */                                                
     /* left */
     KC_ESC, KC_Q,   KC_W,   KC_E,   KC_R,   KC_T, 
-                                                                            KC_NO,  KC_BSPC, 
+                                                    KC_NO,  KC_BSPC, 
      /* right*/
     KC_Y,   KC_U,   KC_I,   KC_O,   KC_P,   KC_BSPC, 
      
@@ -35,14 +36,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     TD(TD_N_NTILDE), KC_M,  KC_NO, KC_NO, KC_NO, KC_NO, 
     
     /* Thumbs row  3+3 */
-    KC_NO, KC_SPACE, KC_NO, KC_RALT, KC_SPACE, TD(7)
+    MO(_FUNC), KC_SPACE, MO(_NAV), MO(_SYM2), KC_SPACE, TD(7)
 ),
 
 [_NAV] = LAYOUT_split_3x6_3_ex2(
-                 /* Left 3x6 */  TD(5), KC_1, KC_2, KC_3, KC_4, KC_5, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                 /* Right 3x6 */ KC_TRNS, KC_0, KC_9, KC_8, KC_7, KC_6, KC_PGUP, KC_RIGHT, KC_RIGHT, KC_UP, KC_LEFT, KC_DEL, KC_PGDN, KC_PAUSE, KC_END, KC_DOWN, KC_HOME, KC_INS,
-                 /* Thumbs L  */ KC_NO, KC_NO, KC_NO, KC_SPACE, TD(12),
-                 /* Thumbs R  */ KC_NO, KC_NO, KC_RALT, KC_ENT, TD(13)
+    KC_TRNS, KC_1, KC_2, KC_3, KC_4, KC_5, 
+                                        TO(0), KC_TRNS, 
+    KC_6, KC_7, KC_8, KC_9, KC_0, KC_TRNS, 
+    
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_0, 
+                                                        KC_TRNS, KC_TRNS, 
+    KC_HOME, KC_LEFT, KC_UP, KC_RIGHT, KC_INS, KC_PGUP,     
+    
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
+    
+    KC_DEL, KC_INS,  KC_DOWN, KC_NO, KC_NO, KC_PGDN, 
+    
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS 
 ),
 
 [_SYM] = LAYOUT_split_3x6_3_ex2(
@@ -53,10 +63,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_SYM2] = LAYOUT_split_3x6_3_ex2(
-                 /* Left 3x6 */  LSFT(KC_QUOTE), LSFT(KC_BSLS), LSFT(KC_8), LSFT(KC_9), KC_QUOTE, KC_BSLS, KC_NUBS, LSFT(KC_NUBS), LSFT(KC_SLASH), KC_SLASH, KC_RBRC, LSFT(KC_0), KC_LBRC, RALT(KC_RBRC), KC_TRNS, KC_TRNS, LSFT(KC_4), LSFT(KC_7),
-                 /* Right 3x6 */ LSFT(KC_1), RALT(KC_MINUS), LSFT(KC_5), LSFT(KC_6), LSFT(KC_3), KC_GRAVE, KC_TRNS, LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), TD(9), RSFT(KC_RBRC), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                 /* Thumbs L  */ KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(12),
-                 /* Thumbs R  */ KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(13)
+    LSFT(KC_QUOTE), LSFT(KC_BSLS), LSFT(KC_8), LSFT(KC_9), KC_QUOTE, KC_BSLS, KC_NUBS, LSFT(KC_NUBS), LSFT(KC_SLASH), KC_SLASH, KC_RBRC, LSFT(KC_0), KC_LBRC, RALT(KC_RBRC), KC_TRNS, KC_TRNS, LSFT(KC_4), LSFT(KC_7),
+    LSFT(KC_1), RALT(KC_MINUS), LSFT(KC_5), LSFT(KC_6), LSFT(KC_3), KC_GRAVE, KC_TRNS, LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), TD(9), RSFT(KC_RBRC), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+    KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(12),
+    KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(13)
 ),
 
 [_FUNC] = LAYOUT_split_3x6_3_ex2(
@@ -74,278 +84,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 };
-
-// ===== Tap Dance / Combos / Overrides (raw export for reference) =====
-/* // tap_dance (32 entries):
-[['KC_A', 'KC_LGUI', 'KC_NO', 'KC_NO', 300], ['RSFT(KC_COMMA)', 'KC_RGUI', 'RSFT(KC_DOT)', 'KC_NO', 300],
- ['TG(1)', 'MO(1)', 'TG(1)', 'KC_NO', 200], ['TG(2)', 'MO(2)', 'TG(2)', 'KC_NO', 200],
- ['TG(4)', 'MO(3)', 'TG(4)', 'KC_NO', 200], ['KC_ESCAPE', 'TO(0)', 'TO(0)', 'KC_NO', 200],
- ['KC_GRAVE', 'TO(0)', 'TO(0)', 'KC_NO', 200], ['TG(4)', 'MO(4)', 'TG(4)', 'KC_NO', 200],
- ['KC_DOT', 'KC_NO', 'RSFT(KC_DOT)', 'KC_NO', 200], ['RSFT(KC_COMMA)', 'KC_NO', 'RSFT(KC_DOT)', 'KC_NO', 200],
- ['KC_SLASH', 'KC_NO', 'M0', 'KC_NO', 200], ['KC_N', 'KC_NO', 'KC_SCOLON', 'KC_NO', 200],
- ['TO(0)', 'KC_LSHIFT', 'TO(0)', 'KC_NO', 200], ['TO(0)', 'KC_RSHIFT', 'TO(0)', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 200]]
-
-// combos (32 entries):
-[['KC_R', 'KC_T', 'KC_NO', 'KC_NO', 'M0'], ['KC_Y', 'KC_U', 'KC_NO', 'KC_NO', 'RSFT(KC_0)'],
- ['KC_U', 'KC_I', 'KC_NO', 'KC_NO', 'M2'], ['KC_E', 'KC_R', 'KC_NO', 'KC_NO', 'M1'],
- ['KC_R', 'KC_G', 'KC_NO', 'KC_NO', 'MO(2)'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'],
- ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO'], ['KC_NO', 'KC_NO', 'KC_NO', 'KC_NO', 'KC_NO']]
-
-// key_override (32 entries):
-[{'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0},
- {'layers': 65535,
-  'negative_mod_mask': 0,
-  'options': 7,
-  'replacement': 'KC_NO',
-  'suppressed_mods': 0,
-  'trigger': 'KC_NO',
-  'trigger_mods': 0}]
-
-// encoder_layout:
-[[['RGB_MOD', 'RGB_RMOD'], ['RGB_HUI', 'RGB_HUD'], ['RGB_VAI', 'RGB_VAD'], ['RGB_SAI', 'RGB_SAD']],
- [['RGB_MOD', 'RGB_RMOD'], ['RGB_HUI', 'RGB_HUD'], ['RGB_VAI', 'RGB_VAD'], ['RGB_SAI', 'RGB_SAD']],
- [['RGB_MOD', 'RGB_RMOD'], ['RGB_HUI', 'RGB_HUD'], ['RGB_VAI', 'RGB_VAD'], ['RGB_SAI', 'RGB_SAD']],
- [['RGB_MOD', 'RGB_RMOD'], ['RGB_HUI', 'RGB_HUD'], ['RGB_VAI', 'RGB_VAD'], ['RGB_SAI', 'RGB_SAD']],
- [['KC_TRNS', 'KC_TRNS'], ['KC_TRNS', 'KC_TRNS'], ['KC_TRNS', 'KC_TRNS'], ['KC_TRNS', 'KC_TRNS']],
- [['KC_TRNS', 'KC_TRNS'], ['KC_TRNS', 'KC_TRNS'], ['KC_TRNS', 'KC_TRNS'], ['KC_TRNS', 'KC_TRNS']]]
-*/
 
 
 
@@ -380,15 +118,19 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     return state; 
 }
 
+/*
+    tap → n
+    doble tap → ñ
+*/
 static void td_n_ntilde_finished(tap_dance_state_t *state, void *user_data) {
     if (state->count == 1) {
         tap_code(KC_N);          // una pulsación → n
     } 
     else if (state->count == 2) {
         if (get_mods() & MOD_MASK_SHIFT)
-            SEND_STRING("Ñ");
+             tap_code(KC_SCLN);
         else
-            SEND_STRING("ñ");        
+             tap_code(KC_SCLN);        
     }
 }
 
@@ -396,19 +138,43 @@ static void td_n_ntilde_reset(tap_dance_state_t *state, void *user_data) {
     // nada que resetear
 }
 
+
 /*
-static void td_n_each(tap_dance_state_t *state, void *user_data) {
-    // no-op; algunas versiones de QMK prefieren función en lugar de NULL
-}
+    tap → ;
+    doble tap → :
+    hold → mantiene Right GUI (RGUI)
 */
+static void td_scln_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->pressed) {
+        // HOLD → Right GUI
+        register_code(KC_RGUI);
+    } else if (state->count == 1) {
+        // TAP → ;
+        tap_code(KC_SCLN);
+    } else if (state->count == 2) {
+        // DOBLE TAP → :
+        tap_code16(KC_COLN);
+    }
+}
+
+static void td_scln_reset(tap_dance_state_t *state, void *user_data) {
+    if (state->pressed) {
+        unregister_code(KC_RGUI);
+    }
+}
+
+
 
 extern tap_dance_action_t tap_dance_actions[];
 
-// En algún hook de init (cualquiera de estos va bien)
+//  hook de init 
 void keyboard_post_init_user(void) {
     // Asegúrate de que TD_N_NTILDE < VIAL_TAP_DANCE_ENTRIES
     tap_dance_actions[TD_N_NTILDE] =
         (tap_dance_action_t)ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_n_ntilde_finished, td_n_ntilde_reset);
+
+    tap_dance_actions[TD_SCLN_COLON] =
+        (tap_dance_action_t)ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_scln_finished, td_scln_reset);
 }
 
 
