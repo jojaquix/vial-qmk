@@ -2,8 +2,14 @@
 #include "process_keycode/process_tap_dance.h"
 
 enum {
-    TD_N_NTILDE,    // no necesita SAFE_RANGE
+    TD_N_NTILDE,    // tap dance para la ñ
     TD_SCLN_COLON,  // índice que usarás en el keymap con TD(TD_SCLN_COLON)
+};
+
+
+enum custom_keycodes {
+    ARROW_OP = SAFE_RANGE,
+    NOT_EQ_OP,
 };
 
 
@@ -26,33 +32,37 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      /* right*/
     KC_Y,   KC_U,   KC_I,   KC_O,   KC_P,   KC_BSPC, 
      
-     /* Second Row, both sides 7+7 */
+    /* Second Row, both sides 7+7 */
     KC_CAPS_LOCK, LGUI_T(KC_A), LALT_T(KC_S), LSFT_T(KC_D), LCTL_T(KC_F), KC_G,
                                                                             KC_TAB, KC_ENTER, 
-    KC_H, RCTL_T(KC_J), RSFT_T(KC_K), RALT_T(KC_L), RGUI_T(KC_SCLN), KC_ENTER, 
+    KC_H, RCTL_T(KC_J), RSFT_T(KC_K), RALT_T(KC_L), TD(TD_SCLN_COLON), KC_ENTER, 
     
     /* Third Row 6+6 */
     KC_LBRC, KC_Z, KC_X, KC_C,KC_V, KC_B,
-    TD(TD_N_NTILDE), KC_M,  KC_NO, KC_NO, KC_NO, KC_NO, 
+    TD(TD_N_NTILDE), KC_M,  KC_COMMA, KC_DOT, NOT_EQ_OP, ARROW_OP, 
     
     /* Thumbs row  3+3 */
     MO(_FUNC), KC_SPACE, MO(_NAV), MO(_SYM2), KC_SPACE, TD(7)
 ),
 
 [_NAV] = LAYOUT_split_3x6_3_ex2(
+    
+    /* First Row, both sides 7+7 */
     KC_TRNS, KC_1, KC_2, KC_3, KC_4, KC_5, 
                                         TO(0), KC_TRNS, 
     KC_6, KC_7, KC_8, KC_9, KC_0, KC_TRNS, 
     
-    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_0, 
-                                                        KC_TRNS, KC_TRNS, 
-    KC_HOME, KC_LEFT, KC_UP, KC_RIGHT, KC_INS, KC_PGUP,     
-    
+    /* Second Row, both sides 7+7 */
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
+                                                        KC_TRNS, KC_TRNS, 
+    KC_HOME, KC_LEFT, KC_UP, KC_RIGHT, KC_END, KC_PGUP,     
     
+    /* Third Row 6+6 */
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
     KC_DEL, KC_INS,  KC_DOWN, KC_NO, KC_NO, KC_PGDN, 
     
-    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS 
+    /* Thumbs row  3+3 */
+    KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS 
 ),
 
 [_SYM] = LAYOUT_split_3x6_3_ex2(
@@ -63,10 +73,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_SYM2] = LAYOUT_split_3x6_3_ex2(
-    LSFT(KC_QUOTE), LSFT(KC_BSLS), LSFT(KC_8), LSFT(KC_9), KC_QUOTE, KC_BSLS, KC_NUBS, LSFT(KC_NUBS), LSFT(KC_SLASH), KC_SLASH, KC_RBRC, LSFT(KC_0), KC_LBRC, RALT(KC_RBRC), KC_TRNS, KC_TRNS, LSFT(KC_4), LSFT(KC_7),
-    LSFT(KC_1), RALT(KC_MINUS), LSFT(KC_5), LSFT(KC_6), LSFT(KC_3), KC_GRAVE, KC_TRNS, LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), TD(9), RSFT(KC_RBRC), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-    KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(12),
-    KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(13)
+    //LSFT(KC_QUOTE), LSFT(KC_BSLS), LSFT(KC_8), LSFT(KC_9), KC_QUOTE, KC_BSLS, 
+    /*             #        <            [            {          (          */
+    KC_TRNS, LSFT(KC_3), KC_NUBS, LSFT(KC_QUOTE), KC_QUOTE, LSFT(KC_8), 
+                                                                                //KC_NUBS, LSFT(KC_NUBS), 
+                                                                                TO(0), KC_TRNS, 
+    //LSFT(KC_SLASH), KC_SLASH, KC_RBRC, LSFT(KC_0), KC_LBRC, RALT(KC_RBRC), 
+    /*  )          }           ]             >            "                  */
+    LSFT(KC_9), KC_BSLS, LSFT(KC_BSLS), LSFT(KC_NUBS), LSFT(KC_2), KC_TRNS, 
+    
+    
+    //KC_TRNS, KC_TRNS, LSFT(KC_4), LSFT(KC_7), LSFT(KC_1), RALT(KC_MINUS), 
+    /*    !        |         &           +         *            =            */
+    LSFT(KC_1), KC_GRAVE, LSFT(KC_6),  KC_RBRC, RSFT(KC_RBRC), LSFT(KC_0),
+                                                                                TO(0), KC_TRNS,
+    //LSFT(KC_3), KC_GRAVE, KC_TRNS, LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), 
+    /*                           \              ?            '         "     */
+    LSFT(KC_3), KC_GRAVE, RALT(KC_MINUS), LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), 
+    
+    /*                           ^              ~           %             /  */
+    TD(9), RSFT(KC_RBRC), RALT(KC_QUOTE), RALT(KC_RBRC), LSFT(KC_5), LSFT(KC_7), 
+    
+    KC_TRNS, KC_TRNS, KC_NO, KC_NO, KC_TRNS, KC_TRNS, 
+    
+    TD(12),  KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(13)
 ),
 
 [_FUNC] = LAYOUT_split_3x6_3_ex2(
@@ -113,9 +143,32 @@ static void set_layer_color(uint8_t ly){
 
 #endif
 
+
+/* user fuctions */
+
 layer_state_t layer_state_set_user(layer_state_t state) {
     set_layer_color(get_highest_layer(state));
     return state; 
+}
+
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case ARROW_OP:
+            if (record->event.pressed) {                
+                tap_code(KC_SLASH);
+                tap_code16(S(KC_NUBS));
+            }
+            return false;
+
+        case NOT_EQ_OP:
+            if (record->event.pressed) {
+                tap_code16(S(KC_1));
+                tap_code16(S(KC_0));                
+            }
+            return false;
+    }
+    return true;
 }
 
 /*
@@ -153,7 +206,7 @@ static void td_scln_finished(tap_dance_state_t *state, void *user_data) {
         tap_code(KC_SCLN);
     } else if (state->count == 2) {
         // DOBLE TAP → :
-        tap_code16(KC_COLN);
+        tap_code16(S(KC_COMMA));
     }
 }
 
