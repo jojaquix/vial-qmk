@@ -39,10 +39,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     
     /* Third Row 6+6 */
     KC_LBRC, KC_Z, KC_X, KC_C,KC_V, KC_B,
+    /* 1:n,2:ñ         M       ,         .        !=        ->  */
     TD(TD_N_NTILDE), KC_M,  KC_COMMA, KC_DOT, NOT_EQ_OP, ARROW_OP, 
     
     /* Thumbs row  3+3 */
-    MO(_FUNC), KC_SPACE, MO(_NAV), MO(_SYM2), KC_SPACE, TD(7)
+    MO(_FUNC), KC_SPACE, MO(_NAV), MO(_SYM2), KC_SPACE, MO(_FUNC)
 ),
 
 [_NAV] = LAYOUT_split_3x6_3_ex2(
@@ -66,10 +67,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_SYM] = LAYOUT_split_3x6_3_ex2(
-                 /* Left 3x6 */  TD(6), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                 /* Right 3x6 */ KC_TRNS, KC_TRNS, KC_9, KC_8, KC_7, KC_TRNS, KC_TRNS, KC_TRNS, KC_6, KC_5, KC_4, KC_TRNS, KC_TRNS, KC_TRNS, KC_3, KC_2, KC_1, KC_TRNS,
-                 /* Thumbs L  */ KC_NO, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS,
-                 /* Thumbs R  */ KC_NO, KC_NO, KC_KP_DOT, KC_0, KC_TRNS
+    TD(6), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_9, KC_8, KC_7, KC_TRNS, KC_TRNS, KC_TRNS, KC_6, KC_5, KC_4, KC_TRNS, KC_TRNS, KC_TRNS, KC_3, KC_2, KC_1, KC_TRNS,
+    KC_NO, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS,
+    KC_NO, KC_NO, KC_KP_DOT, KC_0, KC_TRNS
 ),
 
 [_SYM2] = LAYOUT_split_3x6_3_ex2(
@@ -92,18 +93,26 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     LSFT(KC_3), KC_GRAVE, RALT(KC_MINUS), LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), 
     
     /*                           ^              ~           %             /  */
-    TD(9), RSFT(KC_RBRC), RALT(KC_QUOTE), RALT(KC_RBRC), LSFT(KC_5), LSFT(KC_7), 
+    KC_TRNS, RSFT(KC_RBRC), RALT(KC_QUOTE), RALT(KC_RBRC), LSFT(KC_5), LSFT(KC_7), 
     
-    KC_TRNS, KC_TRNS, KC_NO, KC_NO, KC_TRNS, KC_TRNS, 
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
     
-    TD(12),  KC_NO, KC_NO, KC_TRNS, KC_TRNS, TD(13)
+    KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
 [_FUNC] = LAYOUT_split_3x6_3_ex2(
-                 /* Left 3x6 */  TO(0), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                 /* Right 3x6 */ KC_F6, KC_F5, KC_F4, KC_F3, KC_F2, KC_F1, KC_F12, KC_F11, KC_F10, KC_F9, KC_F8, KC_F7, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
-                 /* Thumbs L  */ KC_NO, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS,
-                 /* Thumbs R  */ KC_NO, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS
+    KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6,
+                                                        KC_TRNS, KC_TRNS, 
+    KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12,
+
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
+                                                     KC_TRNS, KC_TRNS, 
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
+    
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
+    
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
 [_L5] = LAYOUT_split_3x6_3_ex2(
@@ -129,17 +138,70 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 
 #ifdef RGB_MATRIX_ENABLE
+
+// ============ EDITA ESTOS ÍNDICES ============
+#define LED_LT1  2    // Pulgar IZQ #1  (cámbialos por tus índices reales)
+#define LED_LT2  3    // Pulgar IZQ #2  (comenta si no existe)
+#define LED_RT1  14   // Pulgar DER #1
+#define LED_RT2  40   // Pulgar DER #2
+
+// Colores por capa (HSV predefinidos en QMK)
+#define HSV_BASE  HSV_BLUE
+#define HSV_SYM   HSV_GREEN
+#define HSV_NAV   HSV_RED
+#define HSV_FUNC  HSV_YELLOW
+
+// Utilidad para pintar un LED con HSV en RGB Matrix
+static inline void set_led_hsv(uint8_t index, HSV hsv) {
+    RGB rgb = hsv_to_rgb(hsv);
+    rgb_matrix_set_color(index, rgb.r, rgb.g, rgb.b);
+}
+
+bool rgb_matrix_indicators_user(void) {
+    if (!rgb_matrix_is_enabled()) return false;
+
+    // (Opcional) “apaga” todo antes de aplicar el indicador
+    //rgb_matrix_set_color_all(0, 0, 0);
+
+    // Capa activa (incluye default_layer_state por si usas layout base alterno)
+    uint8_t layer = get_highest_layer(layer_state | default_layer_state);
+
+    HSV color = (HSV){HSV_WHITE};
+    switch (layer) {
+        case _BASE: color = (HSV){HSV_BASE}; break;
+        case _NAV:  color = (HSV){HSV_NAV};  break;
+        case _SYM2: color = (HSV){HSV_SYM};  break;
+        case _FUNC: color = (HSV){HSV_FUNC};  break;
+        default:    color = (HSV){HSV_WHITE}; break;
+    }
+
+    // Pinta SOLO los LEDs de pulgar
+    set_led_hsv(LED_LT1, color);
+    #ifdef LED_LT2
+    set_led_hsv(LED_LT2, color);
+    #endif
+    set_led_hsv(LED_RT1, color);
+    #ifdef LED_RT2
+    set_led_hsv(LED_RT2, color);
+    #endif
+
+    return true;
+}
+/*
 static void set_layer_color(uint8_t ly){
     // define tus HSV por capa:
-    HSV hsv = (HSV){170,255,128}; // BASE
+    HSV hsv = (HSV){170,255,128}; // BASE    
     switch (ly) {
         case _NAV:  hsv = (HSV){ 85,255,128}; break; // verde
         case _SYM:  hsv = (HSV){  0,255,128}; break; // rojo
         case _SYM2: hsv = (HSV){200,255,128}; break; // violeta
         case _FUNC: hsv = (HSV){ 45,255,128}; break; // amarillo
     }
-    rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, hsv.v);   // color base del efecto
+    rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, hsv.v);   // color base del efecto    
 }
+   */ 
+
+
 
 #endif
 
@@ -147,7 +209,7 @@ static void set_layer_color(uint8_t ly){
 /* user fuctions */
 
 layer_state_t layer_state_set_user(layer_state_t state) {
-    set_layer_color(get_highest_layer(state));
+    //set_layer_color(get_highest_layer(state));
     return state; 
 }
 
@@ -180,17 +242,13 @@ static void td_n_ntilde_finished(tap_dance_state_t *state, void *user_data) {
         tap_code(KC_N);          // una pulsación → n
     } 
     else if (state->count == 2) {
-        if (get_mods() & MOD_MASK_SHIFT)
-             tap_code(KC_SCLN);
-        else
-             tap_code(KC_SCLN);        
+        tap_code(KC_SCLN);        
     }
 }
 
 static void td_n_ntilde_reset(tap_dance_state_t *state, void *user_data) {
     // nada que resetear
 }
-
 
 /*
     tap → ;
@@ -203,10 +261,11 @@ static void td_scln_finished(tap_dance_state_t *state, void *user_data) {
         register_code(KC_RGUI);
     } else if (state->count == 1) {
         // TAP → ;
+        tap_code16(S(KC_COMMA));
         tap_code(KC_SCLN);
     } else if (state->count == 2) {
         // DOBLE TAP → :
-        tap_code16(S(KC_COMMA));
+        tap_code16(S(KC_DOT));
     }
 }
 
@@ -215,7 +274,6 @@ static void td_scln_reset(tap_dance_state_t *state, void *user_data) {
         unregister_code(KC_RGUI);
     }
 }
-
 
 
 extern tap_dance_action_t tap_dance_actions[];
