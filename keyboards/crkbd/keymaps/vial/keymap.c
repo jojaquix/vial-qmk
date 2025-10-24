@@ -138,10 +138,10 @@ enum combo_events {
 };
 
 const uint16_t PROGMEM arrow_combo_keys[] = {KC_R, KC_T, COMBO_END};  // Ej: R  + T  => "->"
-const uint16_t PROGMEM noteq_combo_keys[] = {KC_Y, KC_U, COMBO_END};  // Ej: Y + U => "!=" (ver nota más abajo)
+const uint16_t PROGMEM noteq_combo_keys[] = {KC_Y, KC_U, COMBO_END};  // Ej: Y + U => "!=" 
 const uint16_t PROGMEM eqeq_combo_keys[]  = {KC_U, KC_I, COMBO_END};  // == 
 const uint16_t PROGMEM ambit_combo_keys[] = {KC_E, KC_R, COMBO_END};  // ::
-
+/*
 combo_t key_combos[STATIC_COMBO_COUNT + VIAL_COMBO_ENTRIES] = {
   [ARROW_COMBO] = COMBO_ACTION(arrow_combo_keys),
   [NOTEQ_COMBO] = COMBO_ACTION(noteq_combo_keys),
@@ -174,7 +174,7 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
       break;
   }
 }
-
+*/
 #endif
 
 // Example key override:
