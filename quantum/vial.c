@@ -553,7 +553,8 @@ tap_dance_action_t* tap_dance_get(uint16_t tap_dance_idx) {
 #endif
 
 #ifdef VIAL_COMBO_ENABLE
-combo_t key_combos[VIAL_COMBO_ENTRIES] = { };
+
+extern combo_t key_combos[STATIC_COMBO_COUNT + VIAL_COMBO_ENTRIES ];
 uint16_t key_combos_keys[VIAL_COMBO_ENTRIES][5];
 
 static void reload_combo(void) {

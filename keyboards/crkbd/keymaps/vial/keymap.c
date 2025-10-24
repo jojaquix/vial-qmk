@@ -8,8 +8,10 @@ enum {
 
 
 enum custom_keycodes {
-    ARROW_OP = SAFE_RANGE,
-    NOT_EQ_OP,
+    ARROW_OP = SAFE_RANGE,  // ->
+    NOT_EQ_OP,              // !=
+    EQ_EQ_OP,               // ==
+    AMBIT_OP                // ::  
 };
 
 
@@ -125,11 +127,54 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
-
+/*  Wired combos still does dont work */
 #ifdef COMBO_ENABLE
-// Example combo:
-// const uint16_t PROGMEM combo_as[] = { KC_A, KC_S, COMBO_END };
-// combo_t key_combos[] = { COMBO(combo_as, KC_ESC) };
+
+enum combo_events {
+  ARROW_COMBO,  // -> 
+  NOTEQ_COMBO,  // !=
+  EQEQ_COMBO,   // ==
+  AMBIT_COMBO  // ::
+};
+
+const uint16_t PROGMEM arrow_combo_keys[] = {KC_R, KC_T, COMBO_END};  // Ej: R  + T  => "->"
+const uint16_t PROGMEM noteq_combo_keys[] = {KC_Y, KC_U, COMBO_END};  // Ej: Y + U => "!=" (ver nota más abajo)
+const uint16_t PROGMEM eqeq_combo_keys[]  = {KC_U, KC_I, COMBO_END};  // == 
+const uint16_t PROGMEM ambit_combo_keys[] = {KC_E, KC_R, COMBO_END};  // ::
+
+combo_t key_combos[STATIC_COMBO_COUNT + VIAL_COMBO_ENTRIES] = {
+  [ARROW_COMBO] = COMBO_ACTION(arrow_combo_keys),
+  [NOTEQ_COMBO] = COMBO_ACTION(noteq_combo_keys),
+  [EQEQ_COMBO]  = COMBO_ACTION(eqeq_combo_keys),
+  [AMBIT_COMBO] = COMBO_ACTION(ambit_combo_keys)
+};
+
+void process_combo_event(uint16_t combo_index, bool pressed) {
+  if (!pressed) return;
+  switch (combo_index) {
+
+    case ARROW_COMBO:
+        tap_code(KC_SLASH);
+        tap_code16(S(KC_NUBS));      
+      break;
+
+    case NOTEQ_COMBO:
+        tap_code16(S(KC_1));
+        tap_code16(S(KC_0));
+      break;
+
+    case EQEQ_COMBO:
+        tap_code16(S(KC_0));
+        tap_code16(S(KC_0));
+      break;
+
+    case AMBIT_COMBO:
+        tap_code16(S(KC_DOT));
+        tap_code16(S(KC_DOT));
+      break;
+  }
+}
+
 #endif
 
 // Example key override:
@@ -139,6 +184,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 #ifdef RGB_MATRIX_ENABLE
 
+#define NUM_LEDS_PER_SIDE_ON_NORMAL_CORNE 27
+#define NUM_LEDS_PER_SIDE 23
+
 // ============ EDITA ESTOS ÍNDICES ============
 #define LED_LT1  2    // Pulgar IZQ #1  (cámbialos por tus índices reales)
 #define LED_LT2  3    // Pulgar IZQ #2  (comenta si no existe)
@@ -146,24 +194,78 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #define LED_RT2  40   // Pulgar DER #2
 
 static const uint8_t LED_INDICATORS_INDEX[] = { 
-    0, 1, 2 , 3, 4, 5, 6,  
+    4, 7, 10, 11, 12,     
     
-    17, 18, 19, 20, 21, 22,
+    15, 16, 19, 20, 21, 23,   
     
+    34, 35, 36, 37, 38,
     39, 40, 41, 42, 43, 44, 45
 };
 
 // Colores por capa (HSV predefinidos en QMK)
 #define HSV_BASE  HSV_BLUE
 #define HSV_SYM   HSV_GREEN
-#define HSV_NAV   HSV_RED
-#define HSV_FUNC  HSV_YELLOW
+#define HSV_NAV   HSV_MAGENTA
+#define HSV_FUNC  HSV_RED
 
+static uint8_t led_index = 0;
+
+
+// This is a thin wrapper around rgb_matrix_set_color which allows you to put
+// the same firmware on both halves of the keyboard (other than a #define for
+// `MASTER_LEFT` or `MASTER_RIGHT`) and still have the correct LEDs light up
+// regardless of which half has the USB cable in it.
+//
+// This complexity behind this logic is explained in the comments within the
+// function itself.
+/*
+static void set_color_split(uint8_t key_code, uint8_t r, uint8_t g, uint8_t b) {
+    // When using defines for MASTER_LEFT and MASTER_RIGHT, is_keyboard_left()
+    // will be inaccurate. For example, (is_keyboard_left() &&
+    // !is_keyboard_master()) can NEVER be true.
+#ifdef MASTER_LEFT
+    bool is_left = true;
+#endif
+#ifdef MASTER_RIGHT
+    bool is_left = false;
+#endif
+
+    bool left_is_master = (is_keyboard_master() && is_left) || (!is_keyboard_master() && !is_left);
+
+    // Note on constants: 23 is the number of LEDs on each side (24) minus 1.
+    // 27 is the number of LEDs that the Corne normally has with six columns.
+
+    // Rule #1: you must set the LED based on what the master's range is. So if
+    // the USB cable is in the left half, then the range is 0-23, otherwise it's
+    // 27-50.
+
+    // Rule #2: each half of the keyboard can only set its own LEDs, it's just
+    // that the codes change according to Rule #1.
+
+    // Rule #2
+    if ((is_left && key_code >= NUM_LEDS_PER_SIDE) || (!is_left && key_code < NUM_LEDS_PER_SIDE)) {
+        return;
+    }
+
+    // Rule #1
+    if (left_is_master && key_code >= NUM_LEDS_PER_SIDE)
+        key_code -= NUM_LEDS_PER_SIDE_ON_NORMAL_CORNE;
+    else if (!left_is_master && key_code < NUM_LEDS_PER_SIDE)
+        key_code += NUM_LEDS_PER_SIDE_ON_NORMAL_CORNE;
+    rgb_matrix_set_color(key_code, r, g, b);
+    
+    
+}
+*/
 // Utilidad para pintar un LED con HSV en RGB Matrix
+
 static inline void set_led_hsv(uint8_t index, HSV hsv) {
     RGB rgb = hsv_to_rgb(hsv);
+    //set_color_split(index, rgb.r, rgb.g, rgb.b); 
     rgb_matrix_set_color(index, rgb.r, rgb.g, rgb.b);
 }
+    
+
 
 bool rgb_matrix_indicators_user(void) {
     if (!rgb_matrix_is_enabled()) return false;
@@ -182,12 +284,13 @@ bool rgb_matrix_indicators_user(void) {
 
     //rgb_matrix_sethsv_noeeprom(color.h, color.s, color.v);
 
-    // Pinta SOLO los LEDs en el arreglo
+    // Pinta SOLO los LEDs en el arreglo    
+    //set_led_hsv(led_index, color);
     
     for (size_t i = 0; i < sizeof LED_INDICATORS_INDEX; ++i) {        
         set_led_hsv(LED_INDICATORS_INDEX[i], color);
     }
-    
+       
     
     return false;
 }
@@ -214,6 +317,7 @@ static void set_layer_color(uint8_t ly){
 
 layer_state_t layer_state_set_user(layer_state_t state) {
     //set_layer_color(get_highest_layer(state));
+    led_index = (led_index + 1) % 47;
     return state; 
 }
 
@@ -231,6 +335,20 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             if (record->event.pressed) {
                 tap_code16(S(KC_1));
                 tap_code16(S(KC_0));                
+            }
+            return false;
+
+        case EQ_EQ_OP:
+            if (record->event.pressed) {
+                tap_code16(S(KC_0));
+                tap_code16(S(KC_0));    
+            }
+            return false;
+        
+        case AMBIT_OP:
+            if (record->event.pressed) {
+                tap_code16(S(KC_DOT));
+                tap_code16(S(KC_DOT));
             }
             return false;
     }
