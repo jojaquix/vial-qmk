@@ -145,6 +145,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #define LED_RT1  14   // Pulgar DER #1
 #define LED_RT2  40   // Pulgar DER #2
 
+static const uint8_t LED_INDICATORS_INDEX[] = { 
+    0, 1, 2 , 3, 4, 5, 6,  
+    
+    17, 18, 19, 20, 21, 22,
+    
+    39, 40, 41, 42, 43, 44, 45
+};
+
 // Colores por capa (HSV predefinidos en QMK)
 #define HSV_BASE  HSV_BLUE
 #define HSV_SYM   HSV_GREEN
@@ -159,10 +167,7 @@ static inline void set_led_hsv(uint8_t index, HSV hsv) {
 
 bool rgb_matrix_indicators_user(void) {
     if (!rgb_matrix_is_enabled()) return false;
-
-    // (Opcional) “apaga” todo antes de aplicar el indicador
-    //rgb_matrix_set_color_all(0, 0, 0);
-
+ 
     // Capa activa (incluye default_layer_state por si usas layout base alterno)
     uint8_t layer = get_highest_layer(layer_state | default_layer_state);
 
@@ -175,17 +180,16 @@ bool rgb_matrix_indicators_user(void) {
         default:    color = (HSV){HSV_WHITE}; break;
     }
 
-    // Pinta SOLO los LEDs de pulgar
-    set_led_hsv(LED_LT1, color);
-    #ifdef LED_LT2
-    set_led_hsv(LED_LT2, color);
-    #endif
-    set_led_hsv(LED_RT1, color);
-    #ifdef LED_RT2
-    set_led_hsv(LED_RT2, color);
-    #endif
+    //rgb_matrix_sethsv_noeeprom(color.h, color.s, color.v);
 
-    return true;
+    // Pinta SOLO los LEDs en el arreglo
+    
+    for (size_t i = 0; i < sizeof LED_INDICATORS_INDEX; ++i) {        
+        set_led_hsv(LED_INDICATORS_INDEX[i], color);
+    }
+    
+    
+    return false;
 }
 /*
 static void set_layer_color(uint8_t ly){
@@ -261,8 +265,7 @@ static void td_scln_finished(tap_dance_state_t *state, void *user_data) {
         register_code(KC_RGUI);
     } else if (state->count == 1) {
         // TAP → ;
-        tap_code16(S(KC_COMMA));
-        tap_code(KC_SCLN);
+        tap_code16(S(KC_COMMA));        
     } else if (state->count == 2) {
         // DOBLE TAP → :
         tap_code16(S(KC_DOT));
