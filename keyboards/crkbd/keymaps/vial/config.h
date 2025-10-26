@@ -38,14 +38,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // Total de LEDs por tecla (Corne 3x6+5 por lado suele ser 46 en total)
 // --- LEDs (tu Corne: 46 total) ---
-#define DRIVER_LED_TOTAL 46
+//#define DRIVER_LED_TOTAL 46
 #define RGB_MATRIX_SPLIT { 23, 23 }     // 23 por mitad
 
 #define RGB_DISABLE_WHEN_USB_SUSPENDED
 #define RGB_MATRIX_SLEEP
 
 // Efecto/valores iniciales (puedes cambiarlos)
-#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_RAINBOW_MOVING_CHEVRON
+#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_CYCLE_PINWHEEL
 #define RGB_MATRIX_DEFAULT_HUE  128
 #define RGB_MATRIX_DEFAULT_SAT  255
 #define RGB_MATRIX_DEFAULT_VAL  120
@@ -66,8 +66,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 /* Select hand configuration */
 
 //#define MASTER_LEFT
-// #define MASTER_RIGHT
- #define EE_HANDS
+#define MASTER_RIGHT
+// #define EE_HANDS
 
 #define USE_SERIAL_PD2
 #ifdef RGBLIGHT_ENABLE

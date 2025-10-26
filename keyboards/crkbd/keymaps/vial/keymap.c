@@ -8,10 +8,10 @@ enum {
 
 
 enum custom_keycodes {
-    ARROW_OP = SAFE_RANGE,  // ->
-    NOT_EQ_OP,              // !=
-    EQ_EQ_OP,               // ==
-    AMBIT_OP                // ::  
+    ARROW_OP = SAFE_RANGE,  // 0x7e40 -> RT
+    NOT_EQ_OP,              // 0x7e41 != ER
+    EQ_EQ_OP,               // 0x7e42 == UI
+    AMBIT_OP                // 0x7e43 ::  YU
 };
 
 
@@ -45,7 +45,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     TD(TD_N_NTILDE), KC_M,  KC_COMMA, KC_DOT, NOT_EQ_OP, ARROW_OP, 
     
     /* Thumbs row  3+3 */
-    MO(_FUNC), KC_SPACE, MO(_NAV), MO(_SYM2), KC_SPACE, MO(_FUNC)
+    MO(_FUNC), KC_SPACE, MO(_NAV),      MO(_SYM2), KC_SPACE, MO(_FUNC)
 ),
 
 [_NAV] = LAYOUT_split_3x6_3_ex2(
@@ -65,7 +65,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_DEL, KC_INS,  KC_DOWN, KC_NO, KC_NO, KC_PGDN, 
     
     /* Thumbs row  3+3 */
-    KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS 
+    KC_NO, KC_NO, KC_LSFT,              KC_RSFT, KC_NO, KC_NO 
 ),
 
 [_SYM] = LAYOUT_split_3x6_3_ex2(
@@ -76,30 +76,28 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_SYM2] = LAYOUT_split_3x6_3_ex2(
-    //LSFT(KC_QUOTE), LSFT(KC_BSLS), LSFT(KC_8), LSFT(KC_9), KC_QUOTE, KC_BSLS, 
+    
     /*             #        <            [            {          (          */
     KC_TRNS, LSFT(KC_3), KC_NUBS, LSFT(KC_QUOTE), KC_QUOTE, LSFT(KC_8), 
-                                                                                //KC_NUBS, LSFT(KC_NUBS), 
-                                                                                TO(0), KC_TRNS, 
-    //LSFT(KC_SLASH), KC_SLASH, KC_RBRC, LSFT(KC_0), KC_LBRC, RALT(KC_RBRC), 
+                                                                               
+                                                                                TO(0), KC_TRNS,     
     /*  )          }           ]             >            "                  */
     LSFT(KC_9), KC_BSLS, LSFT(KC_BSLS), LSFT(KC_NUBS), LSFT(KC_2), KC_TRNS, 
     
-    
-    //KC_TRNS, KC_TRNS, LSFT(KC_4), LSFT(KC_7), LSFT(KC_1), RALT(KC_MINUS), 
+        
     /*    !        |         &           +         *            =            */
     LSFT(KC_1), KC_GRAVE, LSFT(KC_6),  KC_RBRC, RSFT(KC_RBRC), LSFT(KC_0),
-                                                                                TO(0), KC_TRNS,
-    //LSFT(KC_3), KC_GRAVE, KC_TRNS, LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), 
-    /*                           \              ?            '         "     */
-    LSFT(KC_3), KC_GRAVE, RALT(KC_MINUS), LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), 
+                                                                                KC_TRNS, KC_TRNS,    
+    /*     #          /         -              ?            '         "     */
+    LSFT(KC_3), LSFT(KC_7), KC_SLASH, LSFT(KC_MINUS), KC_MINUS, LSFT(KC_2), 
     
     /*                           ^              ~           %             /  */
     KC_TRNS, RSFT(KC_RBRC), RALT(KC_QUOTE), RALT(KC_RBRC), LSFT(KC_5), LSFT(KC_7), 
     
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
-    
-    KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+     
+    /* Thumbs row  3+3 */
+    KC_NO, KC_NO, KC_LSFT,              KC_RSFT, KC_NO, KC_NO  
 ),
 
 [_FUNC] = LAYOUT_split_3x6_3_ex2(
@@ -114,7 +112,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
     
-    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+    /* Thumbs row  3+3 */
+    KC_NO, KC_NO, KC_LSFT,    KC_RSFT, KC_NO, KC_NO 
 ),
 
 [_L5] = LAYOUT_split_3x6_3_ex2(
@@ -130,6 +129,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 /*  Wired combos still does dont work */
 #ifdef COMBO_ENABLE
 
+/*
 enum combo_events {
   ARROW_COMBO,  // -> 
   NOTEQ_COMBO,  // !=
@@ -141,7 +141,8 @@ const uint16_t PROGMEM arrow_combo_keys[] = {KC_R, KC_T, COMBO_END};  // Ej: R  
 const uint16_t PROGMEM noteq_combo_keys[] = {KC_Y, KC_U, COMBO_END};  // Ej: Y + U => "!=" 
 const uint16_t PROGMEM eqeq_combo_keys[]  = {KC_U, KC_I, COMBO_END};  // == 
 const uint16_t PROGMEM ambit_combo_keys[] = {KC_E, KC_R, COMBO_END};  // ::
-/*
+
+
 combo_t key_combos[STATIC_COMBO_COUNT + VIAL_COMBO_ENTRIES] = {
   [ARROW_COMBO] = COMBO_ACTION(arrow_combo_keys),
   [NOTEQ_COMBO] = COMBO_ACTION(noteq_combo_keys),
@@ -194,12 +195,7 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
 #define LED_RT2  40   // Pulgar DER #2
 
 static const uint8_t LED_INDICATORS_INDEX[] = { 
-    4, 7, 10, 11, 12,     
-    
-    15, 16, 19, 20, 21, 23,   
-    
-    34, 35, 36, 37, 38,
-    39, 40, 41, 42, 43, 44, 45
+   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 };
 
 // Colores por capa (HSV predefinidos en QMK)
@@ -208,70 +204,23 @@ static const uint8_t LED_INDICATORS_INDEX[] = {
 #define HSV_NAV   HSV_MAGENTA
 #define HSV_FUNC  HSV_RED
 
-static uint8_t led_index = 0;
 
-
-// This is a thin wrapper around rgb_matrix_set_color which allows you to put
-// the same firmware on both halves of the keyboard (other than a #define for
-// `MASTER_LEFT` or `MASTER_RIGHT`) and still have the correct LEDs light up
-// regardless of which half has the USB cable in it.
-//
-// This complexity behind this logic is explained in the comments within the
-// function itself.
-/*
-static void set_color_split(uint8_t key_code, uint8_t r, uint8_t g, uint8_t b) {
-    // When using defines for MASTER_LEFT and MASTER_RIGHT, is_keyboard_left()
-    // will be inaccurate. For example, (is_keyboard_left() &&
-    // !is_keyboard_master()) can NEVER be true.
-#ifdef MASTER_LEFT
-    bool is_left = true;
-#endif
-#ifdef MASTER_RIGHT
-    bool is_left = false;
-#endif
-
-    bool left_is_master = (is_keyboard_master() && is_left) || (!is_keyboard_master() && !is_left);
-
-    // Note on constants: 23 is the number of LEDs on each side (24) minus 1.
-    // 27 is the number of LEDs that the Corne normally has with six columns.
-
-    // Rule #1: you must set the LED based on what the master's range is. So if
-    // the USB cable is in the left half, then the range is 0-23, otherwise it's
-    // 27-50.
-
-    // Rule #2: each half of the keyboard can only set its own LEDs, it's just
-    // that the codes change according to Rule #1.
-
-    // Rule #2
-    if ((is_left && key_code >= NUM_LEDS_PER_SIDE) || (!is_left && key_code < NUM_LEDS_PER_SIDE)) {
-        return;
-    }
-
-    // Rule #1
-    if (left_is_master && key_code >= NUM_LEDS_PER_SIDE)
-        key_code -= NUM_LEDS_PER_SIDE_ON_NORMAL_CORNE;
-    else if (!left_is_master && key_code < NUM_LEDS_PER_SIDE)
-        key_code += NUM_LEDS_PER_SIDE_ON_NORMAL_CORNE;
-    rgb_matrix_set_color(key_code, r, g, b);
-    
-    
-}
-*/
 // Utilidad para pintar un LED con HSV en RGB Matrix
-
 static inline void set_led_hsv(uint8_t index, HSV hsv) {
-    RGB rgb = hsv_to_rgb(hsv);
-    //set_color_split(index, rgb.r, rgb.g, rgb.b); 
+    RGB rgb = hsv_to_rgb(hsv);    
     rgb_matrix_set_color(index, rgb.r, rgb.g, rgb.b);
 }
     
 
-
 bool rgb_matrix_indicators_user(void) {
+    
     if (!rgb_matrix_is_enabled()) return false;
  
-    // Capa activa (incluye default_layer_state por si usas layout base alterno)
     uint8_t layer = get_highest_layer(layer_state | default_layer_state);
+
+    if (layer == _BASE) {
+        return true;
+    }
 
     HSV color = (HSV){HSV_WHITE};
     switch (layer) {
@@ -281,43 +230,20 @@ bool rgb_matrix_indicators_user(void) {
         case _FUNC: color = (HSV){HSV_FUNC};  break;
         default:    color = (HSV){HSV_WHITE}; break;
     }
-
-    //rgb_matrix_sethsv_noeeprom(color.h, color.s, color.v);
-
-    // Pinta SOLO los LEDs en el arreglo    
-    //set_led_hsv(led_index, color);
     
     for (size_t i = 0; i < sizeof LED_INDICATORS_INDEX; ++i) {        
         set_led_hsv(LED_INDICATORS_INDEX[i], color);
     }
-       
     
-    return false;
+    return true;
 }
-/*
-static void set_layer_color(uint8_t ly){
-    // define tus HSV por capa:
-    HSV hsv = (HSV){170,255,128}; // BASE    
-    switch (ly) {
-        case _NAV:  hsv = (HSV){ 85,255,128}; break; // verde
-        case _SYM:  hsv = (HSV){  0,255,128}; break; // rojo
-        case _SYM2: hsv = (HSV){200,255,128}; break; // violeta
-        case _FUNC: hsv = (HSV){ 45,255,128}; break; // amarillo
-    }
-    rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, hsv.v);   // color base del efecto    
-}
-   */ 
-
-
 
 #endif
 
 
 /* user fuctions */
 
-layer_state_t layer_state_set_user(layer_state_t state) {
-    //set_layer_color(get_highest_layer(state));
-    led_index = (led_index + 1) % 47;
+layer_state_t layer_state_set_user(layer_state_t state) {    
     return state; 
 }
 
@@ -408,5 +334,4 @@ void keyboard_post_init_user(void) {
     tap_dance_actions[TD_SCLN_COLON] =
         (tap_dance_action_t)ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_scln_finished, td_scln_reset);
 }
-
 
